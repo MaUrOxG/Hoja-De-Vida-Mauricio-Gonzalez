@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoja de Vida – Fabian Mauricio González Botello</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --teal: #1A7A6E;
+    --teal-light: #22A699;
+    --gold: #E8C86A;
+    --cream: #F7F4EF;
+    --white: #FFFFFF;
+    --gray: #6B7280;
+    --light: #EEF2F7;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #D6D3CA;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .page {
+    width: 860px;
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.25);
+    border-radius: 4px;
+    overflow: hidden;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0 0 40px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-header {
+    background: var(--teal);
+    padding: 36px 28px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sidebar-header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  .sidebar-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: -20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .avatar {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background-image: url('C:\Users\USER\Downloads\FotoHDV.jpg'); /* aquí va la foto */
+    background-size: cover;
+    background-position: center;
+    border: 3px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+  .sidebar-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--white);
+    position: relative; z-index: 1;
+  }
+
+  .sidebar-title {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 6px;
+    position: relative; z-index: 1;
+  }
+
+  .sidebar-section {
+    padding: 24px 28px 0;
+  }
+
+  .s-label {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .s-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(232,200,106,0.25);
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 11px;
+  }
+
+  .contact-icon {
+    width: 22px; height: 22px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .contact-icon svg { width: 11px; height: 11px; fill: var(--teal-light); }
+
+  .contact-text {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+  }
+
+  /* Skills */
+  .skill-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.85);
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 20px;
+    margin: 0 5px 7px 0;
+    transition: background 0.2s;
+  }
+
+  .skill-pill:hover {
+    background: var(--teal);
+    border-color: var(--teal-light);
+  }
+
+  /* Language bars */
+  .lang-item { margin-bottom: 12px; }
+  .lang-name { font-size: 11.5px; color: rgba(255,255,255,0.85); margin-bottom: 5px; display: flex; justify-content: space-between; }
+  .lang-level { font-size: 10px; color: var(--gold); }
+  .lang-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+  .lang-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--teal-light), var(--gold)); }
+
+  /* References */
+  .ref-item { margin-bottom: 14px; }
+  .ref-name { font-size: 12px; font-weight: 600; color: var(--white); }
+  .ref-phone { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+  /* ── MAIN ── */
+  .main {
+    background: var(--cream);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .main-header {
+    background: var(--white);
+    padding: 36px 40px 28px;
+    border-bottom: 3px solid var(--teal-light);
+    position: relative;
+  }
+
+  .main-header::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 40px;
+    width: 60px; height: 3px;
+    background: var(--gold);
+  }
+
+  .main-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+
+  .main-name span { color: var(--teal); }
+
+  .main-role {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .cc-tag {
+    display: inline-block;
+    background: var(--light);
+    color: var(--navy);
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-top: 10px;
+    border-left: 3px solid var(--teal-light);
+  }
+
+  .main-body { padding: 30px 40px 40px; }
+
+  /* Section label */
+  .m-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .m-label::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, rgba(26,122,110,0.3), transparent);
+  }
+
+  .section { margin-bottom: 28px; }
+
+  /* About */
+  .about-text {
+    font-size: 12.5px;
+    color: #444;
+    line-height: 1.8;
+    background: var(--white);
+    border-left: 3px solid var(--teal-light);
+    padding: 14px 16px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* Experience */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 0 16px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .exp-date {
+    text-align: right;
+    padding-top: 2px;
+  }
+
+  .exp-date .period {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--teal);
+    background: rgba(26,122,110,0.1);
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .exp-content {
+    border-left: 2px solid var(--teal-light);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .exp-content::before {
+    content: '';
+    position: absolute;
+    left: -5px; top: 7px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 2px var(--teal-light);
+  }
+
+  .exp-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .exp-company {
+    font-size: 11.5px;
+    color: var(--teal);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    padding: 0;
+  }
+
+  .exp-bullets li {
+    font-size: 11.5px;
+    color: #555;
+    line-height: 1.6;
+    padding-left: 12px;
+    position: relative;
+    margin-bottom: 3px;
+  }
+
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 10px;
+  }
+
+  /* Education */
+  .edu-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 16px 18px;
+    border-left: 4px solid var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .edu-icon {
+    width: 40px; height: 40px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .edu-icon svg { width: 18px; height: 18px; fill: var(--gold); }
+
+  .edu-degree {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .edu-school {
+    font-size: 11.5px;
+    color: var(--teal);
+    margin-top: 2px;
+  }
+
+  .edu-year {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="avatar">FG</div>
+      <div class="sidebar-name">Fabian Mauricio<br>González Botello</div>
+      <div class="sidebar-title">Ingeniero de Sistemas</div>
+    </div>
+
+    <!-- Contacto -->
+    <div class="sidebar-section">
+      <div class="s-label">Contacto</div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        </div>
+        <div class="contact-text">(310) 302-0530</div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </div>
+        <div class="contact-text">fmauricio.gonzalezb<br>@gmail.com</div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <div class="contact-text">Calle 109 #70-37 Piso 3<br>Medellín, Antioquia</div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+        </div>
+        <div class="contact-text">CC. 1.116.807.221</div>
+      </div>
+    </div>
+
+    <!-- Habilidades -->
+    <div class="sidebar-section" style="margin-top:8px;">
+      <div class="s-label">Habilidades Técnicas</div>
+      <div>
+        <span class="skill-pill">Soporte Técnico TI</span>
+        <span class="skill-pill">SAP Business One</span>
+        <span class="skill-pill">Excel Avanzado</span>
+        <span class="skill-pill">Power BI</span>
+        <span class="skill-pill">Gmail / G Suite</span>
+        <span class="skill-pill">Windows OS</span>
+        <span class="skill-pill">Mant. de Equipos</span>
+        <span class="skill-pill">Hardware/Software</span>
+      </div>
+    </div>
+
+    <!-- Idiomas -->
+    <div class="sidebar-section" style="margin-top:8px;">
+      <div class="s-label">Idiomas</div>
+      <div class="lang-item">
+        <div class="lang-name">Español <span class="lang-level">Nativo</span></div>
+        <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-name">Inglés <span class="lang-level">Básico – Intermedio</span></div>
+        <div class="lang-bar"><div class="lang-fill" style="width:40%"></div></div>
+      </div>
+    </div>
+
+    <!-- Referencias -->
+    <div class="sidebar-section" style="margin-top:8px;">
+      <div class="s-label">Referencias</div>
+      <div class="ref-item">
+        <div class="ref-name">Clara Liliana Botello</div>
+        <div class="ref-phone">(322) 726-1716</div>
+      </div>
+      <div class="ref-item">
+        <div class="ref-name">Hugo Fernando Sotto</div>
+        <div class="ref-phone">(322) 726-1716</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="main-header">
+      <div class="main-name">Fabian M. <span>González</span><br>Botello</div>
+      <div class="main-role">Auxiliar de Sistemas &nbsp;·&nbsp; Ingeniero de Sistemas</div>
+      <div class="cc-tag">CC. 1.116.807.221</div>
+    </div>
+
+    <div class="main-body">
+
+      <!-- Sobre mí -->
+      <div class="section">
+        <div class="m-label">Perfil Profesional</div>
+        <p class="about-text">
+          Ingeniero de Sistemas con experiencia en soporte técnico, mantenimiento y reparación de equipos de cómputo e impresoras, y gestión de sistemas de información empresariales. Con conocimientos en herramientas ofimáticas avanzadas (Excel nivel intermedio-avanzado), manejo de SAP Business One y Gmail. Experiencia en apoyo a procesos administrativos y atención a usuarios. Perfil analítico, orientado al servicio y con alta capacidad de resolución de problemas técnicos de forma autónoma.
+        </p>
+      </div>
+
+      <!-- Experiencia -->
+      <div class="section">
+        <div class="m-label">Experiencia Profesional</div>
+
+        <div class="exp-item">
+          <div class="exp-date">
+            <span class="period">Sep 2024<br>Oct 2025</span>
+          </div>
+          <div class="exp-content">
+            <div class="exp-title">Auxiliar de Cartera / Soporte Administrativo</div>
+            <div class="exp-company">Grupo Empresarial Leon Leon E Hijos</div>
+            <ul class="exp-bullets">
+              <li>Gestión y seguimiento de cuentas por cobrar con apoyo en SAP Business One.</li>
+              <li>Análisis de créditos y conciliación de saldos en sistemas internos.</li>
+              <li>Registro y control de pagos; manejo de hojas de cálculo Excel (nivel avanzado).</li>
+              <li>Verificación de estados de cuenta y atención a usuarios internos.</li>
+              <li>Soporte en el uso de herramientas digitales y sistemas de la organización.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-date">
+            <span class="period">2021<br>Presente</span>
+          </div>
+          <div class="exp-content">
+            <div class="exp-title">Técnico Independiente en Soporte TI</div>
+            <div class="exp-company">Trabajo Independiente – Yopal, Casanare</div>
+            <ul class="exp-bullets">
+              <li>Mantenimiento preventivo y correctivo de equipos de cómputo e impresoras.</li>
+              <li>Diagnóstico y reparación de hardware: cambio de componentes, limpieza y configuración.</li>
+              <li>Instalación y configuración de sistemas operativos Windows y software empresarial.</li>
+              <li>Instalación y gestión de antivirus y herramientas de seguridad informática.</li>
+              <li>Asesoría a usuarios en el uso de ofimática y sistemas internos.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Educación -->
+      <div class="section">
+        <div class="m-label">Educación</div>
+        <div class="edu-card">
+          <div class="edu-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+          </div>
+          <div>
+            <div class="edu-degree">Ingeniero de Sistemas</div>
+            <div class="edu-school">Universidad Cooperativa de Colombia</div>
+            <div class="edu-year">Graduado 2021</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main-body -->
+  </main>
+</div>
+</body>
+</html>
